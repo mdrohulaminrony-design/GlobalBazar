@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Bazar - Desktop AI | প্রোডাক্ট সাজানো</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#0f172a;color:#fff;padding:14px}
+h1{font-size:20px;margin:4px 0} .sub{color:#cbd5e1;font-size:13px}
+.card{background:#fff;color:#111;border-radius:14px;padding:14px;margin:12px 0}
+label{font-weight:700;font-size:13px} input,textarea,select{width:100%;padding:11px;border:1.5px solid #ddd;border-radius:10px;margin:6px 0 10px;font-size:15px}
+button{border:0;border-radius:10px;padding:12px 14px;font-weight:800;cursor:pointer}
+.btn{background:#16a34a;color:#fff;width:100%;font-size:16px}
+.btn2{background:#2563eb;color:#fff} .btn3{background:#f59e0b;color:#111}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.p{background:#fff;color:#111;border-radius:14px;overflow:hidden;border:2px solid #eee}
+.p img{width:100%;height:150px;object-fit:cover;background:#eee}
+.p .b{padding:10px} .price{color:#dc2626;font-weight:900;font-size:18px}
+.small{font-size:12px;color:#555} .row{display:flex;gap:6px;margin-top:8px} .row button{flex:1;padding:8px;font-size:13px}
+pre{background:#0f172a;color:#a5f3fc;padding:10px;border-radius:10px;overflow:auto;font-size:12px;white-space:pre-wrap}
+.top{display:flex;justify-content:space-between;align-items:center}
+</style></head>
+<body>
+<h1>🤖 Desktop AI — প্রোডাক্ট সাজানো</h1>
+<div class="sub">নাম + দাম + ছবি দাও — AI কার্ড বানিয়ে সাজিয়ে দিবে। ফোন / ইমেইল কোথাও দেখানো হবে না।</div>
+
+<div class="card">
+<label>প্রোডাক্টের নাম *</label><input id="name" placeholder="যেমন: T9 Trimmer">
+<label>দাম (টাকা) *</label><input id="price" type="number" placeholder="যেমন: 369">
+<label>আগের দাম (থাকলে)</label><input id="old" type="number" placeholder="যেমন: 550">
+<label>ক্যাটাগরি</label><select id="cat"><option>ইলেকট্রনিক্স</option><option>বাসা / ঘর</option><option>সাজসজ্জা</option><option>বাচ্চাদের</option><option>ফিটনেস</option><option>অন্যান্য</option></select>
+<label>ডিসক্রিপশন</label><textarea id="desc" rows="3" placeholder="ছোট করে লিখো — কী কাজে লাগে, কী আছে"></textarea>
+<label>ছবির লিংক / নাম</label><input id="img" placeholder="যেমন: images/t9-1.jpg">
+<label>AI সাজেশন</label><select id="ai"><option value="best">🔥 বেস্ট সেলার — উপরে রাখো</option><option value="new">🆕 নতুন — উপরে রাখো</option><option value="offer">💥 অফার — দাম কেটে দেখাও</option><option value="normal">✅ সাধারণ — নিচে রাখো</option></select>
+<button class="btn" onclick="addP()">✨ AI দিয়ে কার্ড বানাও + সাজাও</button>
+</div>
+
+<div class="top"><h2 style="font-size:17px;margin:6px 0">🛍️ সাজানো প্রোডাক্ট (<span id="count">0</span>টা)</h2><button class="btn3" onclick="copyHTML()">📋 HTML কপি করো</button></div>
+<div id="list" class="grid"></div>
+
+<div class="card"><b>📄 AI বানানো HTML (products.html এ বসানোর জন্য)</b><pre id="code">এখনো কোনো প্রোডাক্ট যোগ করো নাই।</pre>
+<button class="btn2" onclick="copyHTML()" style="width:100%">কপি করো</button></div>
+
+<script>
+let items=[];
+function addP(){
+ let n=name.value.trim(), p=price.value.trim();
+ if(!n||!p){alert('নাম + দাম দাও ভাই');return;}
+ let it={n,p,old:old.value,cat:cat.value,desc:desc.value,img:img.value||'images/t9-1.jpg',ai:ai.value,id:Date.now()};
+ if(it.ai==='best'||it.ai==='new'||it.ai==='offer') items.unshift(it); else items.push(it);
+ name.value='';price.value='';old.value='';desc.value='';img.value='';
+ render();
+}
+function move(i,d){let j=i+d; if(j<0||j>=items.length)return; [items[i],items[j]]=[items[j],items[i]]; render();}
+function del(i){if(confirm('ডিলিট করবো?')){items.splice(i,1);render();}}
+function render(){
+ count.textContent=items.length;
+ list.innerHTML=items.map((x,i)=>`<div class="p"><img src="${x.img}" onerror="this.src='https://via.placeholder.com/400x300?text=Global+Bazar'"><div class="b"><b>${x.n}</b><div class="small">${x.cat} • ${x.ai==='best'?'🔥 বেস্ট সেলার':x.ai==='new'?'🆕 নতুন':x.ai==='offer'?'💥 অফার':'✅ সাধারণ'}</div><div class="price">৳${x.p} ${x.old?`<s style='color:#888;font-size:13px'>৳${x.old}</s>`:''}</div><div class="small">${x.desc||''}</div><div class="row"><button style="background:#e0e7ff" onclick="move(${i},-1)">⬆️ উপরে</button><button style="background:#fef3c7" onclick="move(${i},1)">⬇️ নিচে</button><button style="background:#fee2e2" onclick="del(${i})">🗑️</button></div></div></div>`).join('')||'<p style="color:#cbd5e1">এখনো খালি। উপরে ফর্ম থেকে যোগ করো।</p>';
+ code.textContent=items.map(x=>`<div class="product-card">\n <img src="${x.img}">\n <h3>${x.n}</h3>\n <p>${x.desc||''}</p>\n <div class="price">৳${x.p}</div>\n <a href="product-01.html">দেখুন</a>\n</div>`).join('\n');
+}
+function copyHTML(){navigator.clipboard.writeText(code.textContent).then(()=>alert('কপি হয়ে গেছে ✅ এখন products.html এ বসাও'));}
+</script></body></html>
