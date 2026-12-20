@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Bazar - Marketing Studio</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#17110f;color:#fff}
+header{position:sticky;top:0;background:#17110f;padding:14px 16px;border-bottom:1px solid #333;z-index:5}
+.top{display:flex;gap:12px;align-items:center}.logo{width:52px;height:52px;border-radius:14px;background:#9333ea;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800}
+.top h1{margin:0;font-size:24px}.top p{margin:2px 0 0;color:#cbd5e1;font-size:14px}
+.tabs{display:flex;gap:22px;margin-top:14px;font-weight:700}.tabs a{color:#fff;text-decoration:none}.tabs a.on{color:#e879f9}
+.wrap{max-width:900px;margin:0 auto;padding:16px}.card{background:#1f1a1a;border:1px solid #444;border-radius:22px;padding:18px;margin:14px 0}
+h2{margin:0 0 8px}.muted{color:#a1a1aa}.small{font-size:14px}
+.btn{display:inline-block;border:0;border-radius:999px;padding:12px 18px;font-weight:800;cursor:pointer;margin:6px 6px 6px 0;color:#fff}
+.purple{background:#9333ea}.pink{background:#db2777}.green{background:#059669}.gray{background:#444}.orange{background:#f59e0b;color:#111}
+input[type=file]{display:none}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3ch{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:600px){.grid3,.grid3ch{grid-template-columns:1fr 1fr}}
+.prod{border:2px solid #444;border-radius:16px;padding:12px;cursor:pointer;background:#262020}.prod.on{border-color:#c084fc;background:#2e2140}
+.prod .box{height:52px;border-radius:10px;margin-bottom:10px}.prod b{font-size:15px}
+.pill{display:inline-block;background:#2a2a2a;border-radius:999px;padding:10px 16px;font-weight:700;margin:4px;cursor:pointer;border:2px solid transparent}.pill.on{border-color:#c084fc;background:#3b2a4d}
+#preview{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}#preview img{width:120px;height:120px;object-fit:cover;border-radius:12px}
+.dash{background:#111;border-radius:14px;padding:12px}.bar{display:flex;align-items:flex-end;gap:14px;height:170px;border-left:1px dashed #666;border-bottom:1px dashed #666;padding:10px}.bar div{flex:1;background:#7c3aed;border-radius:8px 8px 0 0;text-align:center;font-size:12px}
+.ch{display:flex;gap:10px;align-items:center;padding:14px 0;border-bottom:1px solid #333}.ch span{color:#c084fc;font-weight:700}.tag{margin-left:auto;background:#2a2a2a;padding:6px 12px;border-radius:999px;font-size:13px}
+.chcard{border:2px solid #444;border-radius:16px;padding:14px;cursor:pointer}.chcard.on{border-color:#c084fc;background:#2a2340}
+.badge{background:#fde68a;color:#111;padding:3px 8px;border-radius:999px;font-weight:700;font-size:12px}.badge2{background:#7c2d12;color:#fdba74;padding:3px 8px;border-radius:999px;font-size:12px}
+.notice{background:#fef9c3;color:#111;border:1px dashed #f59e0b;padding:12px;border-radius:12px}
+input[type=text],input[type=number]{width:100%;padding:11px;border-radius:10px;border:1px solid #555;background:#111;color:#fff;margin:6px 0}
+</style></head><body>
+<header><div class="top"><div class="logo">G</div><div><h1>Global Bazar</h1><p>১ ছবি → অনেক পোস্ট → ৯ চ্যানেল</p></div></div>
+<div class="tabs"><a class="on" href="#studio">স্টুডিও</a><a href="#all">সব সুবিধা</a><a href="#publish">পাবলিশ</a></div></header>
+<div class="wrap" id="studio">
+
+<div class="card"><h2>✨ AI Creative Studio <span class="badge" style="float:right">ডেমো</span></h2><p class="muted">প্রোডাক্ট বেছে নিন, ফরম্যাট বদলান — ডান পাশে প্রিভিউ বদলে যাবে।</p>
+<h3>১. প্রোডাক্ট বাছুন</h3>
+<div class="grid3" id="products">
+<div class="prod on" onclick="pickProd(this,'বেগুনি এমব্রয়ডারি জামা',2450,'হাতের কাজ • কটন')"><div class="box" style="background:linear-gradient(135deg,#7c3aed,#c084fc)"></div><b>বেগুনি এমব্রয়ডারি জামা</b><div>৳ ২,৪৫০</div></div>
+<div class="prod" onclick="pickProd(this,'জামদানি শাড়ি — লাল',4800,'হাতের কাজ • জামদানি')"><div class="box" style="background:linear-gradient(135deg,#e11d48,#fb7185)"></div><b>জামদানি শাড়ি — লাল</b><div>৳ ৪,৮০০</div></div>
+<div class="prod" onclick="pickProd(this,'সুতি পাঞ্জাবি — সাদা',1850,'সুতি • সাদা')"><div class="box" style="background:linear-gradient(135deg,#0d9488,#5eead4)"></div><b>সুতি পাঞ্জাবি — সাদা</b><div>৳ ১,৮৫০</div></div>
+</div>
+<h3 style="margin-top:16px">আপনার ছবি</h3>
+<div style="border:2px dashed #666;border-radius:16px;padding:16px;text-align:center">
+<p class="muted">উপরে ক্যামেরা বা গ্যালারি থেকে ছবি যোগ করুন।</p>
+<label class="btn purple" for="camera">📷 ছবি তুলুন</label><input id="camera" type="file" accept="image/*" capture="environment" onchange="show(this)">
+<label class="btn" style="background:transparent;border:2px solid #9333ea" for="gallery">🖼️ গ্যালারি</label><input id="gallery" type="file" accept="image/*" multiple onchange="show(this)">
+<div id="preview"></div><p id="msg" class="muted"></p></div>
+<h3 style="margin-top:16px">২. ফরম্যাট</h3>
+<div><span class="pill on" onclick="pickFmt(this,'পোস্ট • ১:১')">পোস্ট • ১:১</span><span class="pill" onclick="pickFmt(this,'রিল • ৯:১৬')">রিল • ৯:১৬</span><span class="pill" onclick="pickFmt(this,'স্টোরি • ৯:১৬')">স্টোরি • ৯:১৬</span></div>
+<p class="muted" id="fmtMsg">বাছা ফরম্যাট: পোস্ট • ১:১</p>
+<label>প্রোডাক্টের নাম: <input id="pname" type="text" value="বেগুনি এমব্রয়ডারি জামা"></label>
+<label>দাম (টাকা): <input id="pprice" type="number" value="2450"></label>
+<div class="card" style="background:#2a2330"><b>নমুনা ভ্যারিয়েন্ট: ২টি দেখানো হচ্ছে</b><div class="muted small">এগুলো আগে থেকে বানানো নমুনা — AI দিয়ে নতুন তৈরি নয়</div><br>
+<button class="btn purple" onclick="doDesign(1)">✨ নতুন ডিজাইন বানান</button>
+<button class="btn orange" onclick="makeAI()">🤖 AI দিয়ে নতুন ৩টা মডেল ছবি (Free API - ১টা করে, ৪৫ সেকেন্ড পর পর)</button>
+<p id="designMsg" class="muted"></p><div id="designs" style="display:flex;flex-wrap:wrap;gap:10px"></div></div>
+<div class="grid2">
+<div class="card" style="background:#262020"><b>📝 ক্যাপশন টেমপ্লেট</b><p id="caption">বেগুনি এমব্রয়ডারি জামা — হাতের কাজ • কটন। অর্ডার করতে ইনবক্স করুন।</p><button class="btn gray" onclick="copyCap()">ক্যাপশন কপি</button></div>
+<div class="card" style="background:#262020"><b>🎬 রিল স্ক্রিপ্ট</b> <span class="badge2">কাজ চলতেছে</span><p>৩ সেকেন্ড হুক → ডিটেইল ক্লোজ-আপ → দাম + অর্ডার CTA</p><p class="muted small">AI দিয়ে স্ক্রিপ্ট/ভিডিও তৈরি এখনো চালু নয়।</p></div>
+</div></div>
+
+<div class="card"><h2>✍️ ছবি থেকে নাম + ডিসক্রিপশন বানান</h2>
+<p class="muted">সত্যি কথা: ওয়েবসাইটের ফ্রি API ছবি দেখে বুঝতে পারে না। তাই এখানে আপনি নাম + দাম লিখে দিলে, সেটা দিয়ে ৩ রকম ডিসক্রিপশন / ক্যাপশন বানিয়ে দিবে। ছবি দেখে আসল AI দিয়ে বানাতে চাইলে এখানে চ্যাটে ছবি পাঠাতে হবে।</p>
+<label>প্রোডাক্টের নাম (এখানে লিখেন): <input id="dname" type="text" placeholder="যেমন: Bcare Breast Guard"></label>
+<label>দাম (টাকা) - এটা AI জানবে না, আপনাকেই লিখতে হবে: <input id="dprice" type="number" placeholder="যেমন: 850"></label>
+<button class="btn purple" onclick="makeDesc()">✍️ নাম + ডিসক্রিপশন বানান</button>
+<div id="descOut" style="background:#111;border-radius:12px;padding:12px;margin-top:10px;white-space:pre-line"></div>
+<p class="muted small">দাম AI বানাতে পারবে না, কারণ AI আপনার কেনা দাম জানে না। ভুল দাম দিলে কাস্টমারকে ঠকানো হবে, তাই দাম আপনাকেই দিতে হবে।</p></div>
+<div class="card" id="all"><h2>সব সুবিধা — ছকে</h2>
+<div class="ch"><span>০১</span><b>AI Creative Studio</b><span class="tag">স্টুডিও</span></div>
+<div class="ch"><span>০২</span><b>১ ছবি থেকে অনেক ছবি</b><span class="tag">ডিজাইন</span></div>
+<div class="ch"><span>০৩</span><b>১ ছবি থেকে ভিডিও / রিল</b><span class="tag">কাজ চলতেছে</span></div>
+<div class="ch"><span>০৪</span><b>Social Publishing</b><span class="tag">পাবলিশ</span></div>
+<div class="ch"><span>০৫</span><b>৯টি চ্যানেল</b><span class="tag">চ্যানেল</span></div>
+<div class="ch"><span>০৬</span><b>Publish to All</b><span class="tag">পাবলিশ</span></div>
+<div class="ch"><span>০৭</span><b>Facebook পোস্ট</b><span class="tag">চ্যানেল</span></div>
+<div class="ch"><span>০৮</span><b>Instagram পোস্ট</b><span class="tag">চ্যানেল</span></div>
+<div class="ch"><span>০৯</span><b>WhatsApp পোস্ট</b><span class="tag">চ্যানেল</span></div>
+<div class="ch"><span>১০</span><b>Threads পোস্ট</b><span class="tag">চ্যানেল</span></div>
+<div class="ch"><span>১১</span><b>TikTok পোস্ট</b><span class="tag">চ্যানেল</span></div>
+<div class="ch"><span>১২</span><b>YouTube পোস্ট</b><span class="tag">চ্যানেল</span></div>
+<div class="ch"><span>১৩</span><b>X / Pinterest / LinkedIn</b><span class="tag">চ্যানেল</span></div>
+<div class="ch"><span>১৪</span><b>Dashboard</b><span class="tag">ম্যানেজ</span></div>
+<div class="ch"><span>১৫</span><b>Campaigns</b><span class="tag">ম্যানেজ</span></div>
+<div class="ch"><span>১৬</span><b>Analytics</b><span class="tag">রিপোর্ট</span></div>
+</div>
+
+<div class="card"><h2>🧩 Dashboard</h2><p class="muted">সব কাজ এক জায়গায়</p><p>✅ ছবি তোলা / গ্যালারি প্রিভিউ — চালু<br>⚠️ AI ডিজাইন (২টি নমুনা) — কাজ চলতেছে<br>⚠️ AI ভিডিও / রিল — কাজ চলতেছে<br>⚠️ অটো পোস্ট — কাজ চলতেছে</p></div>
+<div class="card"><h2>📣 Campaigns</h2><p class="muted">প্রোডাক্ট অনুযায়ী ক্যাম্পেইন</p><p>বেগুনি জামা ক্যাম্পেইন • জামদানি ক্যাম্পেইন • পাঞ্জাবি ক্যাম্পেইন</p></div>
+<div class="card"><h2>📊 Analytics</h2><p class="muted">কোন পোস্ট ভালো চলছে</p>
+<div class="dash"><b>Analytics — কোন পোস্ট কেমন চলছে</b><p class="muted small">উদাহরণ ডেটা: গত ক্যাম্পেইনের ভিউ সংখ্যা</p><span class="badge">মোট ভিউ: ১১,০১০</span><div class="bar"><div style="height:55%">১৮০০<br>FB</div><div style="height:75%">২৬১০<br>IG</div><div style="height:35%">১২০০<br>WA</div><div style="height:100%">৩৪২০<br>TikTok</div><div style="height:48%">১৫০০<br>YT</div><div style="height:28%">৯০০<br>Pinterest</div></div></div>
+<br><div class="card" style="background:#262020">সবচেয়ে ভালো<br><b>TikTok — ৩,৪২০ ভিউ</b></div>
+<div class="card" style="background:#262020">দ্বিতীয়<br><b>Instagram — ২,৬১০ ভিউ</b></div>
+<div class="card" style="background:#262020">পরের ক্যাম্পেইনে<br><b>TikTok + Instagram-এ বেশি রিল</b></div></div>
+
+<div class="card" id="publish"><h2>৯ চ্যানেল — একসাথে</h2><p class="muted">যে চ্যানেলে পোস্ট করতে চান, সেগুলো বেছে নিন। তারপর Publish to All চাপুন।</p>
+<div class="grid3ch" id="channels">
+<div class="chcard on" onclick="togCh(this)"><div style="font-size:28px">📘</div><b>Facebook</b><div class="muted small">পেজ পোস্ট</div><div style="color:#e879f9">✓ বাছাই করা</div></div>
+<div class="chcard on" onclick="togCh(this)"><div style="font-size:28px">📸</div><b>Instagram</b><div class="muted small">ছবি + রিল</div><div style="color:#e879f9">✓ বাছাই করা</div></div>
+<div class="chcard on" onclick="togCh(this)"><div style="font-size:28px">💬</div><b>WhatsApp</b><div class="muted small">স্ট্যাটাস / গ্রুপ</div><div style="color:#e879f9">✓ বাছাই করা</div></div>
+<div class="chcard" onclick="togCh(this)"><div style="font-size:28px">@</div><b>Threads</b><div class="muted small">টেক্সট + ছবি</div><div>বাছাই করুন</div></div>
+<div class="chcard" onclick="togCh(this)"><div style="font-size:28px">🔗</div><b>X</b><div class="muted small">ছোট পোস্ট</div><div>বাছাই করুন</div></div>
+<div class="chcard" onclick="togCh(this)"><div style="font-size:28px">📌</div><b>Pinterest</b><div class="muted small">পিন</div><div>বাছাই করুন</div></div>
+<div class="chcard" onclick="togCh(this)"><div style="font-size:28px">💼</div><b>LinkedIn</b><div class="muted small">পোস্ট</div><div>বাছাই করুন</div></div>
+<div class="chcard" onclick="togCh(this)"><div style="font-size:28px">▶️</div><b>YouTube</b><div class="muted small">Shorts</div><div>বাছাই করুন</div></div>
+<div class="chcard" onclick="togCh(this)"><div style="font-size:28px">🎵</div><b>TikTok</b><div class="muted small">রিল / ভিডিও</div><div>বাছাই করুন</div></div>
+</div><br><button class="btn purple" onclick="publishAll()">🚀 Publish to All</button><p id="pubMsg" class="muted"></p></div>
+
+<div class="card"><h2>🎬 ভিডিও তৈরি</h2><div class="notice">🎬 ভিডিও তৈরি — <b>কাজ চলতেছে</b><br>ছবি থেকে ভিডিও বানানোর ফ্রি API এখনো লাগানো হয় নাই। ছবি বানানোর API লাগানো হয়েছে।</div></div>
+<p style="text-align:center" class="muted">Global Bazar • ১ ছবি → অনেক ডিজাইন → ৯ চ্যানেল → ১ ক্লিকে পাবলিশ</p>
+</div>
+<script>
+var curFmt='পোস্ট • ১:১';
+function show(input){var p=document.getElementById('preview');p.innerHTML='';for(var i=0;i<input.files.length;i++){var r=new FileReader();r.onload=function(e){var im=document.createElement('img');im.src=e.target.result;p.appendChild(im);};r.readAsDataURL(input.files[i]);}document.getElementById('msg').innerText='ছবি আপলোড হয়েছে: '+input.files.length+'টি';}
+function pickProd(el,name,price,desc){document.querySelectorAll('.prod').forEach(function(x){x.classList.remove('on')});el.classList.add('on');document.getElementById('pname').value=name;document.getElementById('pprice').value=price;document.getElementById('caption').innerText=name+' — '+desc+'। অর্ডার করতে ইনবক্স করুন। দাম: ৳ '+price;}
+function pickFmt(el,f){document.querySelectorAll('.pill').forEach(function(x){x.classList.remove('on')});el.classList.add('on');curFmt=f;document.getElementById('fmtMsg').innerText='বাছা ফরম্যাট: '+f;}
+function togCh(el){el.classList.toggle('on');}
+function publishAll(){var n=document.querySelectorAll('.chcard.on').length;document.getElementById('pubMsg').innerText=n+'টি চ্যানেল বাছাই করা হয়েছে। ডেমো: আসল অটো পোস্ট এখনো কাজ চলতেছে, পরে চালু হবে।';}
+function copyCap(){var t=document.getElementById('caption').innerText;if(navigator.clipboard){navigator.clipboard.writeText(t);alert('ক্যাপশন কপি হয়েছে');}else{alert(t);}}
+function doDesign(type){
+ var imgs=document.querySelectorAll('#preview img'); if(imgs.length===0){document.getElementById('designMsg').innerText='আগে ১টা ছবি আপলোড করেন।';return;}
+ var src=imgs[0].src; var name=document.getElementById('pname').value||'Global Bazar'; var price=document.getElementById('pprice').value||'';
+ document.getElementById('designMsg').innerText='আপনার ছবি দিয়ে ৩ রকম লেআউট বানানো হয়েছে ('+curFmt+') — জুম / ক্রপ আলাদা।';
+ var box=document.getElementById('designs'); box.innerHTML=''; var img=new Image(); img.onload=function(){
+  var variants=[{label:'ডিজাইন ১ - ফুল ছবি',zoom:1,ox:0.5,oy:0.5,bg:'#7c3aed',txt:'✨ নতুন কালেকশন'},{label:'ডিজাইন ২ - জুম ক্লোজ-আপ',zoom:1.8,ox:0.5,oy:0.35,bg:'#db2777',txt:name},{label:'ডিজাইন ৩ - সাইড ক্রপ + দাম',zoom:1.5,ox:0.2,oy:0.6,bg:'#f59e0b',txt:price?'মাত্র ৳ '+price:'🔥 অফার'}];
+  variants.forEach(function(v,idx){var c=document.createElement('canvas');var W=360,H=420;c.width=W;c.height=H;var ctx=c.getContext('2d');ctx.fillStyle=v.bg;ctx.fillRect(0,0,W,70);ctx.fillStyle='#fff';ctx.font='bold 22px Arial';ctx.textAlign='center';ctx.fillText(v.txt,W/2,44);var iw=img.naturalWidth,ih=img.naturalHeight;var cw=iw/v.zoom,ch=ih/v.zoom;var sx=Math.max(0,Math.min(iw-cw,(v.ox*iw)-(cw/2)));var sy=Math.max(0,Math.min(ih-ch,(v.oy*ih)-(ch/2)));ctx.drawImage(img,sx,sy,cw,ch,0,70,W,H-130);ctx.fillStyle='#111';ctx.fillRect(0,H-60,W,60);ctx.fillStyle='#fff';ctx.font='bold 20px Arial';ctx.fillText(name,W/2,H-32);if(price){ctx.fillStyle='#fde68a';ctx.font='bold 18px Arial';ctx.fillText('৳ '+price,W/2,H-10);}var url=c.toDataURL('image/jpeg',0.9);var d=document.createElement('div');d.style.cssText='background:#fff;color:#111;border-radius:14px;padding:8px;width:170px;text-align:center';var im=document.createElement('img');im.src=url;im.style.cssText='width:100%;border-radius:10px';d.appendChild(im);var t2=document.createElement('div');t2.style.fontWeight='700';t2.style.fontSize='13px';t2.innerText=v.label;d.appendChild(t2);var a=document.createElement('a');a.href=url;a.download='design-'+(idx+1)+'.jpg';a.innerText='⬇ ডাউনলোড';a.style.display='block';a.style.marginTop='6px';d.appendChild(a);box.appendChild(d);});box.scrollIntoView({behavior:'smooth'});};img.src=src;
+}
+function makeAI(){
+ var name=document.getElementById('pname').value||'product';
+ var price=document.getElementById('pprice').value||'';
+ var box=document.getElementById('designs'); box.innerHTML='';
+ // বাংলা নাম দিলে AI ভুল ছবি বানায়, তাই ইংরেজিতে বদলে দেওয়া
+ var en='product';
+ if(name.indexOf('বেগুনি')>-1) en='purple embroidered dress for women';
+ else if(name.indexOf('জামদানি')>-1) en='red jamdani saree for women';
+ else if(name.indexOf('পাঞ্জাবি')>-1) en='white cotton panjabi for men';
+ else if(name.indexOf('ফিল্টার')>-1||name.toLowerCase().indexOf('filter')>-1) en='water filter purifier product';
+ else en=name;
+ document.getElementById('designMsg').innerText='🤖 Free API তে ৪৫ সেকেন্ডে ১টা ছবি বানানো যায়। তাই ৩টা একসাথে চাপ দিলে লিমিট শেষ হয়ে মৌমাছির ছবি আসে। এখন ১টা করে বানানো হচ্ছে, একটু অপেক্ষা করেন...';
+ var prompts=[
+  'Professional product photo of '+en+', studio background, advertising shot, high quality',
+  'Lifestyle photo of '+en+' in a modern home, bright lighting, e-commerce photo',
+  'E-commerce banner photo of '+en+', colorful clean background, sale poster style'
+ ];
+ var i=0;
+ function next(){
+  if(i>=prompts.length){document.getElementById('designMsg').innerText='✅ ৩টা AI ছবি বানানো শেষ। কোনোটা ভালো না লাগলে ৪৫ সেকেন্ড পর আবার চাপ দেন।';return;}
+  document.getElementById('designMsg').innerText='🤖 AI ছবি '+(i+1)+' বানানো হচ্ছে... ('+(i+1)+'/৩) — ফ্রি লিমিটের জন্য ৪৫ সেকেন্ড লাগতে পারে।';
+  var seed=Math.floor(Math.random()*99999);
+  var url='https://image.pollinations.ai/prompt/'+encodeURIComponent(prompts[i])+'?width=720&height=900&seed='+seed+'&nologo=true';
+  var d=document.createElement('div'); d.style.cssText='background:#fff;color:#111;border-radius:14px;padding:8px;width:170px;text-align:center';
+  var im=document.createElement('img'); im.src=url; im.style.cssText='width:100%;border-radius:10px';
+  im.onerror=function(){im.src=''; d.querySelector('.err').innerText='⚠️ লিমিট শেষ, ৪৫ সেকেন্ড পর আবার চাপ দেন';};
+  d.appendChild(im);
+  var e=document.createElement('div'); e.className='err'; e.style.color='red'; e.style.fontSize='12px'; d.appendChild(e);
+  var t2=document.createElement('div'); t2.style.fontWeight='700'; t2.style.fontSize='13px'; t2.innerText='AI মডেল '+(i+1); d.appendChild(t2);
+  if(price){var pp=document.createElement('div'); pp.style.color='#db2777'; pp.style.fontWeight='800'; pp.innerText='৳ '+price; d.appendChild(pp);}
+  var a=document.createElement('a'); a.href=url; a.target='_blank'; a.innerText='⬇ খুলে ডাউনলোড করুন'; a.style.display='block'; a.style.marginTop='6px'; d.appendChild(a);
+  box.appendChild(d);
+  i++;
+  if(i<prompts.length){setTimeout(next, 46000);}
+  else {document.getElementById('designMsg').innerText='✅ ৩টা AI ছবি বানানো শেষ।';}
+ }
+ next();
+}
+
+function makeDesc(){
+ var n=document.getElementById('dname').value.trim();
+ var pr=document.getElementById('dprice').value.trim();
+ if(!n){document.getElementById('descOut').innerText='⚠️ আগে উপরের ঘরে প্রোডাক্টের আসল নামটা লিখেন। খালি রাখলে আগের প্রোডাক্টের নাম (বেগুনি জামা) চলে আসবে।'; return;}
+ if(!pr){document.getElementById('descOut').innerText='⚠️ দাম লিখেন নাই। দাম না লিখলে ডিসক্রিপশনে দাম বসবে না।'; return;}
+ var priceTxt=pr ? 'দাম: ৳ '+pr : 'দাম: ইনবক্স করুন';
+ var out='✅ নাম: '+n+'\n\n📝 ডিসক্রিপশন ১ (ছোট):\n'+n+' — ভালো কোয়ালিটি, প্রতিদিন ব্যবহারের জন্য। '+priceTxt+'। অর্ডার করতে ইনবক্স করুন।\n\n📝 ডিসক্রিপশন ২ (বিক্রির জন্য):\n🔥 নতুন কালেকশন! '+n+' এখন Global Bazar-এ। '+priceTxt+'। স্টক শেষ হওয়ার আগে অর্ডার করুন। ডেলিভারি সারা বাংলাদেশে।\n\n📝 ক্যাপশন (Facebook / Instagram):\n'+n+' ✨\n'+priceTxt+'\nঅর্ডার করতে ইনবক্স / WhatsApp করুন।\n#GlobalBazar #নতুনকালেকশন';
+ document.getElementById('descOut').innerText=out;
+ // also sync to caption
+ document.getElementById('caption').innerText=n+' — '+priceTxt+'। অর্ডার করতে ইনবক্স করুন।';
+}
+</script></body></html>
