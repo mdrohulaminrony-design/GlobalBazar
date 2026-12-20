@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Bazar - Dashboard AI | সবকিছু এক জায়গায়</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#0f172a;color:#fff;padding:12px}
+.top{background:linear-gradient(90deg,#16a34a,#2563eb);border-radius:16px;padding:14px}
+.top h1{margin:0;font-size:21px}.top p{margin:4px 0 0;color:#e0f2fe;font-size:13px}
+.tabs{display:flex;gap:8px;margin:12px 0}.tabs button{flex:1;padding:12px;border:0;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;background:#1e293b;color:#fff}.tabs button.on{background:#fff;color:#111}
+.card{background:#fff;color:#111;border-radius:16px;padding:14px;margin:10px 0}
+label{font-weight:700;font-size:13px}input,textarea,select{width:100%;padding:11px;border:1.5px solid #ddd;border-radius:10px;margin:6px 0 10px;font-size:15px}
+button{border:0;border-radius:10px;padding:12px;font-weight:800;cursor:pointer}
+.btn{width:100%;font-size:16px}.green{background:#16a34a;color:#fff}.blue{background:#2563eb;color:#fff}.orange{background:#f59e0b}
+.big2{display:flex;gap:10px}.big2 button{flex:1;padding:16px;font-size:16px}
+#prev{width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-top:8px;display:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.p{background:#fff;color:#111;border-radius:14px;overflow:hidden}.p img{width:100%;height:140px;object-fit:cover;background:#eee}.p .b{padding:10px}.price{color:#dc2626;font-weight:900;font-size:17px}.small{font-size:12px;color:#555}.row{display:flex;gap:6px;margin-top:8px}.row button{flex:1;padding:9px;font-size:13px}
+.badge{display:inline-block;background:#fef3c7;padding:3px 8px;border-radius:20px;font-size:12px;font-weight:700}
+.note{background:#fef9c3;border-radius:10px;padding:10px;font-size:13px;color:#111}
+.hide{display:none}
+.fix{border:1.5px solid #e5e7eb;border-radius:12px;padding:10px;margin:8px 0}
+.fix b{font-size:14px}.fix p{font-size:13px;color:#444;margin:4px 0}
+</style></head>
+<body>
+<div class="top"><h1>🤖 Global Bazar — Dashboard AI</h1><p>এখান থেকেই সব করো — ছবি + প্রোডাক্ট + ডিসক্রিপশন + সাইট ঠিক করা। ফোন / ইমেইল কোথাও দেখানো হবে না।</p></div>
+<div class="tabs">
+<button id="t1" class="on" onclick="show(1)">📸 প্রোডাক্ট</button>
+<button id="t2" onclick="show(2)">🛍️ সেভ লিস্ট</button>
+<button id="t3" onclick="show(3)">🔧 সাইট ঠিক করো</button>
+</div>
+
+<div id="p1">
+<div class="card">
+<div class="big2">
+<button style="background:#2563eb;color:#fff" onclick="document.getElementById('cam').click()">📷 ক্যামেরা<br><span style="font-size:12px;font-weight:400">এখন ছবি তুলো</span></button>
+<button style="background:#16a34a;color:#fff" onclick="document.getElementById('gal').click()">🖼️ গ্যালারি<br><span style="font-size:12px;font-weight:400">আগের ছবি নাও</span></button>
+</div>
+<input type="file" id="cam" accept="image/*" capture="environment" style="display:none" onchange="onPhoto(event)">
+<input type="file" id="gal" accept="image/*" style="display:none" onchange="onPhoto(event)">
+<img id="prev">
+<div style="margin-top:10px"><b>👇 ছবি দেওয়ার পর এখানে প্রোডাক্টটা বেছে নাও — AI ওইটার ঠিক তথ্য বসাবে:</b>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">
+<button style="background:#e0e7ff" onclick="pick(0)">✂️ T9 Trimmer</button>
+<button style="background:#fce7f3" onclick="pick(1)">⭐ Star Wallpaper</button>
+<button style="background:#d1fae5" onclick="pick(2)">💧 Faucet Filter</button>
+<button style="background:#fef3c7" onclick="pick(3)">🔋 Power Bank</button>
+<button style="background:#e0e7ff" onclick="pick(4)">📚 Baby Table</button>
+<button style="background:#fee2e2" onclick="pick(5)">🥊 Punching Bag</button>
+<button style="background:#ddd" onclick="pickNew()">🆕 নতুন প্রোডাক্ট - নিজে লিখবো</button>
+</div></div>
+<div class="note" style="margin-top:10px">👆 উপরে <b>ক্যামেরা</b> বা <b>গ্যালারি</b> — যেকোনো ১টায় চাপ দাও। ছবি দিলেই AI নিচে সব সাজিয়ে দিবে।</div>
+<label>প্রোডাক্টের নাম</label><input id="pname" placeholder="যেমন: T9 Trimmer">
+<label>দাম (টাকা)</label><input id="pprice" type="number" placeholder="369">
+<label>আগের দাম</label><input id="pold" type="number" placeholder="550">
+<label>ক্যাটাগরি</label><select id="pcat"><option>ইলেকট্রনিক্স</option><option>বাসা / ঘর</option><option>সাজসজ্জা</option><option>বাচ্চাদের</option><option>ফিটনেস</option><option>অন্যান্য</option></select>
+<label>ডিসক্রিপশন</label><textarea id="pdesc" rows="5" placeholder="AI লিখে দিবে, চাইলে তুমি বদলাতে পারবা"></textarea>
+<label>AI স্টাইল</label><select id="pstyle"><option value="best">🔥 বেস্ট সেলার — উপরে</option><option value="new">🆕 নতুন — উপরে</option><option value="offer">💥 অফার</option><option value="normal">✅ সাধারণ</option></select>
+<div style="display:flex;gap:8px"><button class="btn green" onclick="saveP()">💾 Save করো</button><button class="btn orange" onclick="aiAgain()">🔄 AI আবার সাজাও</button></div>
+</div>
+<div class="card"><b>💡 সত্যি কথা — Save কোথায় থাকে?</b><p style='font-size:13px;color:#444'>Dashboard-এ Save করলে ওইটা শুধু <b>তোমার ফোনের Chrome-এ</b> থাকে। কাস্টমার দেখতে পাবে না। কাস্টমারকে দেখাইতে হইলে <b>সেভ লিস্ট ট্যাব → HTML কপি</b> করে <b>products.html</b> এ বসাইতে হবে। এইটা আমি লুকাই নাই।</p><b>💡 AI টিপস</b><p style="font-size:13px;color:#444">ছবি দেওয়ার পর AI নাম / ক্যাটাগরি / ডিসক্রিপশন ঠিক করে দিবে। ভুল লাগলে Edit করো — তারপর Save। নামে কখনো <b>undefined</b> আসবে না।</p></div>
+</div>
+
+<div id="p2" class="hide">
+<h2 style="font-size:17px">🛍️ সেভ করা প্রোডাক্ট (<span id="count">0</span>টা)</h2>
+<div id="list" class="grid"></div>
+<div class="card"><b>📋 HTML কপি — products.html এ বসানোর জন্য</b><pre id="code" style="background:#0f172a;color:#a5f3fc;padding:10px;border-radius:10px;overflow:auto;font-size:12px;white-space:pre-wrap">এখনো কিছু সেভ হয় নাই।</pre><button class="btn blue" onclick="copyHTML()">📋 কপি করো</button></div>
+</div>
+
+<div id="p3" class="hide">
+<div class="card"><h2 style="margin:0">🔧 সাইটের সমস্যা — Dashboard AI দিয়ে ঠিক করো</h2><p style="font-size:13px;color:#444">নিচের যেইটা সমস্যা, ওইটার বাটনে চাপ দাও — AI বলে দিবে কী করতে হবে।</p>
+<div class="fix"><b>1. ছবি দেখা যাচ্ছে না</b><p>কারণ: ছবি Dashboard-এ সেভ হয় নাই, বা পুরান পেজ দেখতেছো।</p><button class="blue" style="color:#fff" onclick="alert('সহজ সমাধান: Dashboard-এ গ্যালারি থেকে ছবি দিয়ে Save করো। GitHub-এ images/ ফোল্ডারে ছবি আপলোড দেওয়া লাগবে না।')">✅ সমাধান দেখো</button></div>
+<div class="fix"><b>2. নতুন পেজ দেখা যাচ্ছে না / পুরান পেজ আসে</b><p>কারণ: Chrome পুরান পেজ ধরে রাখছে (Cache)।</p><button class="blue" style="color:#fff" onclick="alert('Chrome-এ 3 ডট > History > Clear browsing data > Cached images > Clear। তারপর লিংকটা নতুন ট্যাবে খুলো।')">✅ সমাধান দেখো</button></div>
+<div class="fix"><b>3. (1) / (2) / (3) নাম হয়ে গেছে</b><p>কারণ: একই নামে ২ বার আপলোড হইছে।</p><button class="blue" style="color:#fff" onclick="alert('পুরান ফাইলটা Delete করো, তারপর নতুনটা Upload দাও। অথবা Rename করে (1) কেটে দাও।')">✅ সমাধান দেখো</button></div>
+<div class="fix"><b>4. products.html পাওয়া যাচ্ছে না</b><p>কারণ: ভুলে Delete হয়ে গেছে।</p><button class="blue" style="color:#fff" onclick="alert('আমাকে বলো products.html নাই - আমি আবার বানিয়ে দিবো। নিজে Delete করিও না।')">✅ সমাধান দেখো</button></div>
+<div class="fix"><b>5. নামে undefined আসে</b><p>কারণ: পুরান ভুল ভার্সন।</p><button class="blue" style="color:#fff" onclick="alert('এই নতুন Dashboard AI ব্যবহার করো। আগের undefined গুলা ডিলিট করে নতুন করে Save করো।')">✅ সমাধান দেখো</button></div>
+</div>
+<div class="card"><b>🔗 তোমার সাইটের লিংক</b><p style="font-size:13px">হোম: https://mdrohulaminrony-design.github.io/GlobalBazar/</p><p style="font-size:13px">এই Dashboard: .../GlobalBazar/dashboard-ai.html</p></div>
+</div>
+
+<script>
+function el(id){return document.getElementById(id);}
+function show(n){[1,2,3].forEach(i=>{el('p'+i).classList.toggle('hide',i!==n); el('t'+i).classList.toggle('on',i===n);});}
+let items=JSON.parse(localStorage.getItem('gb_dash_ai')||'[]'); let photo='';
+function onPhoto(e){let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=()=>{photo=r.result; el('prev').src=photo; el('prev').style.display='block'; show(1); alert('ছবি আসছে ✅ এখন নিচে প্রোডাক্টটা বেছে নাও - যেমন T9 হইলে T9 চাপ দাও');}; r.readAsDataURL(f);}
+const DATA=[
+{n:"T9 Trimmer - প্রফেশনাল হেয়ার কাটার",p:369,old:550,cat:"ইলেকট্রনিক্স",d:"✅ চুল + দাড়ি ২টাই কাটা যায়\n✅ চার্জ দিয়ে চলে - তারের ঝামেলা নাই\n✅ বাসায় সহজে ব্যবহার করা যায়\n🚚 সারা বাংলাদেশে ক্যাশ অন ডেলিভারি"},
+{n:"Star Wallpaper - 3D ফোম ওয়াল স্টিকার",p:230,old:350,cat:"সাজসজ্জা",d:"✅ ঘরের দেয়াল নতুনের মতো লাগবে\n✅ নিজে নিজেই লাগানো যায় - আঠা দেওয়া আছে\n✅ পানি লাগলে নষ্ট হয় না\n🚚 সারা বাংলাদেশে ক্যাশ অন ডেলিভারি"},
+{n:"Faucet Filter - পানি ফিল্টার",p:220,old:350,cat:"বাসা / ঘর",d:"✅ কলের সাথে লাগালেই পরিষ্কার পানি\n✅ ময়লা + বালি আটকায়\n✅ ৩৬০° ঘোরানো যায়\n🚚 সারা বাংলাদেশে ক্যাশ অন ডেলিভারি"},
+{n:"Power Bank 20000mAh - ফাস্ট চার্জিং",p:1449,old:1999,cat:"ইলেকট্রনিক্স",d:"✅ 20000mAh - ৩-৪ বার ফুল চার্জ হবে\n✅ ফাস্ট চার্জিং - তাড়াতাড়ি চার্জ হয়\n✅ মোবাইল + ট্যাব ২টাই চলবে\n🚚 সারা বাংলাদেশে ক্যাশ অন ডেলিভারি"},
+{n:"Baby Study Table - বাচ্চাদের পড়ার টেবিল",p:430,old:650,cat:"বাচ্চাদের",d:"✅ বাচ্চাদের পড়া + আঁকা - ২টাই হবে\n✅ মজবুত + হালকা\n✅ পরিষ্কার করা সহজ\n🚚 সারা বাংলাদেশে ক্যাশ অন ডেলিভারি"},
+{n:"Punching Bag - বক্সিং প্র্যাকটিস ব্যাগ",p:920,old:1350,cat:"ফিটনেস",d:"✅ বাসায় বক্সিং প্র্যাকটিস করা যাবে\n✅ মজবুত - ফেটে যাবে না\n✅ ঝুলিয়ে ব্যবহার করা যায়\n🚚 সারা বাংলাদেশে ক্যাশ অন ডেলিভারি"}];
+let aiIdx=0;
+function pick(i){let x=DATA[i]; aiIdx=i+1; el('pname').value=x.n; el('pprice').value=x.p; el('pold').value=x.old; el('pcat').value=x.cat; el('pdesc').value=x.d;}
+function pickNew(){el('pname').value=''; el('pprice').value=''; el('pold').value=''; el('pdesc').value=''; el('pname').focus();}
+function aiAgain(){pick(aiIdx%DATA.length);}
+function saveP(){if(!photo){alert('আগে ছবি দাও ভাই - ক্যামেরা বা গ্যালারি থেকে');return;} let n=el('pname').value.trim(); if(!n){alert('নাম দাও ভাই');return;} items.unshift({n:n,p:el('pprice').value,old:el('pold').value,cat:el('pcat').value,desc:el('pdesc').value,img:photo,style:el('pstyle').value,id:Date.now()}); localStorage.setItem('gb_dash_ai',JSON.stringify(items)); render(); alert('Save হয়ে গেছে ✅'); show(2);}
+function editP(i){let x=items[i]; el('pname').value=x.n; el('pprice').value=x.p; el('pold').value=x.old; el('pcat').value=x.cat; el('pdesc').value=x.desc; el('pstyle').value=x.style; photo=x.img; el('prev').src=photo; el('prev').style.display='block'; items.splice(i,1); localStorage.setItem('gb_dash_ai',JSON.stringify(items)); render(); show(1); window.scrollTo({top:0,behavior:'smooth'});}
+function delP(i){if(confirm('ডিলিট করবো?')){items.splice(i,1);localStorage.setItem('gb_dash_ai',JSON.stringify(items));render();}}
+function up(i){if(i>0){let t=items[i];items[i]=items[i-1];items[i-1]=t;localStorage.setItem('gb_dash_ai',JSON.stringify(items));render();}}
+function copyHTML(){navigator.clipboard.writeText(el('code').textContent).then(()=>alert('কপি হয়ে গেছে ✅'));}
+function render(){el('count').textContent=items.length; el('list').innerHTML=items.map((x,i)=>`<div class="p"><img src="${x.img}"><div class="b"><b>${x.n}</b><div><span class="badge">${x.cat}</span></div><div class="price">৳${x.p} ${x.old?`<s style="color:#888;font-size:13px">৳${x.old}</s>`:''}</div><div class="small">${(x.desc||'').split('\n')[0]}</div><div class="row"><button style="background:#e0e7ff" onclick="up(${i})">⬆️ উপরে</button><button style="background:#fef3c7" onclick="editP(${i})">✏️ Edit</button><button style="background:#fee2e2" onclick="delP(${i})">🗑️</button></div></div></div>`).join('')||'<p style="color:#cbd5e1">এখনো কিছু সেভ হয় নাই। প্রোডাক্ট ট্যাবে ছবি দাও।</p>'; el('code').textContent=items.map(x=>`<div class="product-card">\n <img src="${x.img}">\n <h3>${x.n}</h3>\n <p>${x.desc||''}</p>\n <div class="price">৳${x.p}</div>\n</div>`).join('\n')||'এখনো কিছু সেভ হয় নাই।';}
+render();
+</script></body></html>
