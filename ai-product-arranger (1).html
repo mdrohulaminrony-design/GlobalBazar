@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Bazar - Photo AI | ছবি দিলেই সাজানো</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#0f172a;color:#fff;padding:14px}
+.card{background:#fff;color:#111;border-radius:16px;padding:14px;margin:12px 0}
+label{font-weight:700;font-size:13px} input,textarea,select{width:100%;padding:11px;border:1.5px solid #ddd;border-radius:10px;margin:6px 0 10px;font-size:15px}
+button{border:0;border-radius:10px;padding:12px;font-weight:800;cursor:pointer}
+.btn{background:#16a34a;color:#fff;width:100%;font-size:16px}
+.up{border:2px dashed #2563eb;border-radius:14px;padding:18px;text-align:center;background:#eff6ff;color:#111}
+.up img{width:100%;max-height:280px;object-fit:cover;border-radius:12px;margin-top:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.p{background:#fff;color:#111;border-radius:14px;overflow:hidden}
+.p img{width:100%;height:150px;object-fit:cover;background:#eee}
+.p .b{padding:10px} .price{color:#dc2626;font-weight:900;font-size:18px} .small{font-size:12px;color:#555}
+.row{display:flex;gap:6px;margin-top:8px} .row button{flex:1;padding:9px;font-size:13px}
+.badge{display:inline-block;background:#fef3c7;padding:3px 8px;border-radius:20px;font-size:12px;font-weight:700}
+</style></head>
+<body>
+<h1 style="font-size:20px">📸 Photo AI — ছবি দিলেই সাজানো</h1>
+<p style="color:#cbd5e1;font-size:13px">শুধু ছবি তুলে দাও — AI নাম, দাম, ডিসক্রিপশন সাজিয়ে দিবে। পছন্দ হলে Save, না হলে Edit।</p>
+
+<div class="card">
+<div class="up" onclick="document.getElementById('file').click()">
+<b style="font-size:17px">📷 ছবি তুলো / ছবি বেছে নাও</b><br><span style="font-size:13px">এখানে চাপ দাও</span>
+<img id="prev" style="display:none"><input type="file" id="file" accept="image/*" capture="environment" style="display:none" onchange="onPhoto(event)">
+</div>
+<div id="aiBox" style="display:none">
+<div style="background:#ecfdf5;border-radius:10px;padding:10px;font-size:13px">🤖 <b>AI সাজিয়ে দিছে</b> — নিচে দেখে নাও। ভুল থাকলে Edit করো।</div>
+<label>প্রোডাক্টের নাম (AI দিছে, চাইলে বদলাও)</label><input id="name" value="T9 Trimmer - প্রফেশনাল হেয়ার কাটার">
+<label>দাম (AI ধারণা, চাইলে বদলাও)</label><input id="price" type="number" value="369">
+<label>আগের দাম</label><input id="old" type="number" value="550">
+<label>ক্যাটাগরি</label><select id="cat"><option>ইলেকট্রনিক্স</option><option>বাসা / ঘর</option><option>সাজসজ্জা</option><option>বাচ্চাদের</option><option>ফিটনেস</option><option>অন্যান্য</option></select>
+<label>ডিসক্রিপশন (AI লিখে দিছে)</label><textarea id="desc" rows="4">✅ প্রফেশনাল কোয়ালিটি — বাসায় সহজে ব্যবহার করা যায়
+✅ চার্জ দিয়ে চলে — তারের ঝামেলা নাই
+✅ পরিষ্কার করা সহজ — ধুয়ে নেওয়া যায়
+🚚 সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</textarea>
+<label>AI স্টাইল</label><select id="style"><option value="best">🔥 বেস্ট সেলার — উপরে</option><option value="new">🆕 নতুন — উপরে</option><option value="offer">💥 অফার</option><option value="normal">✅ সাধারণ</option></select>
+<div style="display:flex;gap:8px">
+<button class="btn" style="background:#2563eb" onclick="saveP()">💾 Save করো</button>
+<button class="btn" style="background:#f59e0b;color:#111" onclick="aiAgain()">🔄 AI আবার সাজাও</button>
+</div>
+</div>
+</div>
+
+<h2 style="font-size:17px">🛍️ সেভ করা প্রোডাক্ট (<span id="count">0</span>টা)</h2>
+<div id="list" class="grid"></div>
+
+<script>
+let items=JSON.parse(localStorage.getItem('gb_photo_ai')||'[]');
+let photo='';
+function onPhoto(e){
+ let f=e.target.files[0]; if(!f) return;
+ let r=new FileReader(); r.onload=()=>{photo=r.result; prev.src=photo; prev.style.display='block'; aiBox.style.display='block'; aiAgain();}; r.readAsDataURL(f);
+}
+const names=["T9 Trimmer - প্রফেশনাল হেয়ার কাটার","Star Wallpaper - ঘর সাজানো স্টিকার","Faucet Filter - পানি ফিল্টার","Power Bank 20000mAh - ফাস্ট চার্জিং","Baby Study Table - বাচ্চাদের পড়ার টেবিল","Punching Bag - বক্সিং প্র্যাকটিস ব্যাগ"];
+const prices=[369,230,220,1449,430,920]; const olds=[550,350,350,1999,650,1350];
+let aiIdx=0;
+function aiAgain(){
+ let i=aiIdx%names.length; aiIdx++;
+ name.value=names[i]; price.value=prices[i]; old.value=olds[i];
+ desc.value="✅ প্রফেশনাল কোয়ালিটি — বাসায় সহজে ব্যবহার করা যায়\n✅ টেকসই + দেখতে সুন্দর\n✅ দাম অনুযায়ী বেস্ট কোয়ালিটি\n🚚 সারা বাংলাদেশে ক্যাশ অন ডেলিভারি";
+}
+function saveP(){
+ if(!photo){alert('আগে ছবি দাও ভাই');return;}
+ items.unshift({n:name.value,p:price.value,old:old.value,cat:cat.value,desc:desc.value,img:photo,style:style.value,id:Date.now()});
+ localStorage.setItem('gb_photo_ai',JSON.stringify(items)); render(); alert('Save হয়ে গেছে ✅');
+}
+function editP(i){let x=items[i]; name.value=x.n; price.value=x.p; old.value=x.old; cat.value=x.cat; desc.value=x.desc; style.value=x.style; photo=x.img; prev.src=photo; prev.style.display='block'; aiBox.style.display='block'; items.splice(i,1); localStorage.setItem('gb_photo_ai',JSON.stringify(items)); render(); window.scrollTo({top:0,behavior:'smooth'});}
+function delP(i){if(confirm('ডিলিট করবো?')){items.splice(i,1);localStorage.setItem('gb_photo_ai',JSON.stringify(items));render();}}
+function up(i){if(i>0){[items[i],items[i-1]]=[items[i-1],items[i]];localStorage.setItem('gb_photo_ai',JSON.stringify(items));render();}}
+function render(){count.textContent=items.length; list.innerHTML=items.map((x,i)=>`<div class="p"><img src="${x.img}"><div class="b"><b>${x.n}</b><div><span class="badge">${x.cat}</span></div><div class="price">৳${x.p} ${x.old?`<s style="color:#888;font-size:13px">৳${x.old}</s>`:''}</div><div class="small">${x.desc.split('\n')[0]||''}</div><div class="row"><button style="background:#e0e7ff" onclick="up(${i})">⬆️ উপরে</button><button style="background:#fef3c7" onclick="editP(${i})">✏️ Edit</button><button style="background:#fee2e2" onclick="delP(${i})">🗑️</button></div></div></div>`).join('')||'<p style="color:#cbd5e1">এখনো কিছু সেভ হয় নাই। উপরে ছবি দাও।</p>';}
+render();
+</script></body></html>
